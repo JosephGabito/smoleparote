@@ -1,0 +1,173 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color-scheme: light dark;
+  padding: 24px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1c1c1e;
+    color: #f5f5f7;
+  }
+}
+
+.settings-root {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+section {
+  margin-bottom: 18px;
+}
+
+section > label {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #86868b;
+  margin-bottom: 6px;
+}
+
+/* Hotkey */
+.hotkey-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotkey-display {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #e8e8ed;
+  color: #1d1d1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hotkey-display {
+    background: #2c2c2e;
+    color: #f5f5f7;
+  }
+}
+
+/* Buttons */
+.small-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #d2d2d7;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.small-btn:hover {
+  background: #e8e8ed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .small-btn {
+    border-color: #48484a;
+  }
+  .small-btn:hover {
+    background: #3a3a3c;
+  }
+}
+
+/* Radio */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Checkbox */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400 !important;
+  font-size: 13px !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  color: inherit !important;
+  cursor: pointer;
+}
+
+/* Select */
+select {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  font-size: 13px;
+  color: inherit;
+  font-family: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  select {
+    background: #2c2c2e;
+    border-color: #48484a;
+  }
+}
+
+/* Permissions */
+.perm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot.green {
+  background: #30d158;
+}
+
+.dot.red {
+  background: #ff3b30;
+}
+
+/* Status */
+.loading,
+.saving {
+  font-size: 12px;
+  color: #86868b;
+  margin-top: 8px;
+}
