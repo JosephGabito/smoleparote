@@ -60,12 +60,12 @@ SmoleParote currently targets macOS packaging and permissions behavior directly.
 Unless a section says otherwise, run commands:
 
 - from the repo root
-- with the project virtualenv activated
+- after creating the project virtualenv
 
 Example:
 
 ```bash
-source venv/bin/activate
+python3 -m venv venv
 ```
 
 ## Development setup
@@ -96,10 +96,10 @@ The repo includes a small `Makefile` for the common paths:
 
 | Command | What it does |
 |---|---|
-| `make dev` | installs Python dev deps and builds the frontend |
-| `make test` | runs `pytest -q` |
+| `make dev` | installs Python dev deps into `venv/` and builds the frontend |
+| `make test` | runs `venv/bin/pytest -q` |
 | `make frontend` | builds the frontend only |
-| `make app` | builds `dist/SmoleParote.app` via `py2app` |
+| `make app` | builds `dist/SmoleParote.app` via `venv/bin/python setup_app.py py2app` |
 | `make dmg` | builds `dist/SmoleParote.dmg` |
 | `make clean` | removes `build/` and `dist/` |
 
@@ -107,8 +107,7 @@ The repo includes a small `Makefile` for the common paths:
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate
-pip install -e ".[dev]"
+venv/bin/pip install -e ".[dev]"
 make app
 ```
 
@@ -128,7 +127,6 @@ Quick smoke check after `make app`:
 ## Build the DMG installer
 
 ```bash
-source venv/bin/activate
 make dmg
 ```
 

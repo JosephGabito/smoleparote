@@ -1,19 +1,23 @@
 .PHONY: frontend app dmg clean dev test
 
+PYTHON := venv/bin/python
+PIP := venv/bin/pip
+PYTEST := venv/bin/pytest
+
 # ── Development ──────────────────────────────────────────
 dev:
 	cd frontend && npm install && npm run build
-	pip install -e ".[dev]"
+	$(PIP) install -e ".[dev]"
 
 test:
-	pytest -q
+	$(PYTEST) -q
 
 # ── Packaging ────────────────────────────────────────────
 frontend:
 	cd frontend && npm install && npm run build
 
 app: frontend
-	python setup_app.py py2app
+	$(PYTHON) setup_app.py py2app
 	@echo ""
 	@echo "Built: dist/SmoleParote.app"
 

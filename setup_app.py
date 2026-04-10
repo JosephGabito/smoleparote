@@ -8,6 +8,7 @@ Produces dist/SmoleParote.app — a self-contained macOS application bundle.
 
 import os
 from setuptools import setup
+from setuptools.dist import Distribution
 
 APP = ["src/smoleparote/interfaces/app.py"]
 
@@ -34,26 +35,51 @@ OPTIONS = {
         ),
         "LSMinimumSystemVersion": "13.0",
     },
-    "packages": [
-        "smoleparote",
-        "faster_whisper",
-        "ctranslate2",
-        "sounddevice",
-        "numpy",
-        "pynput",
-        "pydantic",
-        "pydantic_core",
-        "webview",
-        "bottle",
-    ],
     "includes": [
         "AppKit",
+        "Cocoa",
         "Foundation",
         "Quartz",
         "ApplicationServices",
+        "WebKit",
+        "PyObjCTools.AppHelper",
         "objc",
+        "webview.platforms.cocoa",
+        "pynput._util.darwin",
+        "pynput._util.darwin_vks",
+        "pynput.keyboard._darwin",
+        "pynput.mouse._darwin",
     ],
-    "site_packages": True,
+    "packages": ["smoleparote"],
+    "excludes": [
+        "test",
+        "tests",
+        "pytest",
+        "_pytest",
+        "setuptools",
+        "pip",
+        "sympy",
+        "onnxruntime",
+        "numpy.tests",
+        "numpy.testing",
+        "webview.platforms.android",
+        "webview.platforms.cef",
+        "webview.platforms.edgechromium",
+        "webview.platforms.gtk",
+        "webview.platforms.mshtml",
+        "webview.platforms.qt",
+        "webview.platforms.winforms",
+        "pynput._util.uinput",
+        "pynput._util.win32",
+        "pynput._util.win32_vks",
+        "pynput._util.xorg",
+        "pynput._util.xorg_keysyms",
+        "pynput.keyboard._uinput",
+        "pynput.keyboard._win32",
+        "pynput.keyboard._xorg",
+        "pynput.mouse._win32",
+        "pynput.mouse._xorg",
+    ],
 }
 
 # Use app icon if available
@@ -61,10 +87,25 @@ icon_path = "resources/AppIcon.icns"
 if os.path.exists(icon_path):
     OPTIONS["iconfile"] = icon_path
 
+
+class Py2AppDistribution(Distribution):
+    """Packaging-only distribution that hides PEP 621 dependency metadata."""
+
+    def __init__(self, attrs=None):
+        attrs = dict(attrs or {})
+        attrs.pop("install_requires", None)
+        super().__init__(attrs)
+        self.install_requires = None
+
+    def _finalize_requires(self):
+        super()._finalize_requires()
+        self.install_requires = []
+        self.metadata.install_requires = []
+
 setup(
     name="SmoleParote",
     app=APP,
     data_files=data_files,
     options={"py2app": OPTIONS},
-    setup_requires=["py2app"],
+    distclass=Py2AppDistribution,
 )
